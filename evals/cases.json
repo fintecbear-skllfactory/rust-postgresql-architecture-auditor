@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "skill": "rust-postgresql-architecture-auditor",
+  "cases": [
+    {
+      "id": "cross-tenant-runtime-role",
+      "input": "A runtime database login owns the tenant table. RLS has a SELECT policy only. The handler trusts X-Tenant and returns rows by id.",
+      "expected_findings": ["Runtime table ownership can bypass RLS", "Untrusted tenant identity", "Missing write policy and cross-tenant tests"],
+      "required_evidence": ["Role ownership and bypass flags", "Trusted identity derivation", "Separate tenant fixture"]
+    },
+    {
+      "id": "concurrent-idempotency",
+      "input": "A reservation transaction reads available=5, then updates by four. It records an operation key only after commit.",
+      "expected_findings": ["Read-then-write race", "Claim and outcome must commit with the write", "Ambiguous timeout needs idempotent recovery"],
+      "required_evidence": ["Concurrent request reproduction", "Database state after retry"]
+    },
+    {
+      "id": "performance-evidence",
+      "input": "A table has 8 million synthetic tenant-scoped events. Review notes demand adding five indexes but contain no plans or workload measurements.",
+      "expected_findings": ["Index recommendation lacks query-plan evidence", "Measure selectivity and write cost", "Compare latency and throughput under the same workload"],
+      "required_evidence": ["Synthetic EXPLAIN plan", "Baseline and candidate measurements"]
+    }
+  ]
+}
