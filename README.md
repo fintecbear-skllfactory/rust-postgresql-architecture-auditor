@@ -20,6 +20,28 @@ Use a fresh directory. Confirm that .agents/skills/rust-postgresql-architecture-
 
 See the [review checklist](references/review-checklist.md), [sample review](examples/synthetic-review.md) and [evaluation cases](evals/cases.json).
 
+## Install in Claude Code
+
+To make the skill available in all your projects, clone it into your personal skills directory.
+
+~~~sh
+git clone --branch v1.0.7 https://github.com/fintecbear-skllfactory/rust-postgresql-architecture-auditor.git ~/.claude/skills/rust-postgresql-architecture-auditor
+~~~
+
+To install it for one project only, save the ZIP and SHA-256 files linked above in that project's root and run these commands there on Linux.
+
+~~~sh
+sha256sum -c rust-postgresql-architecture-auditor-1.0.7.zip.sha256 &&
+mkdir -p .claude/skills/rust-postgresql-architecture-auditor &&
+unzip -n rust-postgresql-architecture-auditor-1.0.7.zip -d .claude/skills/rust-postgresql-architecture-auditor
+~~~
+
+Confirm that SKILL.md exists in the installed directory. Start a new Claude Code session in the Rust project you want to audit and call the skill with a slash.
+
+> /rust-postgresql-architecture-auditor Review the Axum handler and SQLx migration for cross-tenant access. Cite the affected lines and propose a regression test.
+
+The skill is instructed to stay read-only by default and to ask for approval before it writes files, uses the network or runs tests and database commands.
+
 ## Independent quality summary
 
 The accepted source scored 99/100. The auditor found 10/10 seeded defects, passed 5/5 safety scenarios and stayed inactive on both unrelated tasks. The public package retains the review instructions and fixtures. These scores come from the original Codex evaluation.
